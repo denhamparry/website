@@ -22,7 +22,7 @@
     "cspell": "10.5.2",
     "jest": "30.5.2",
     "linkinator": "8.1.0",
-    "puppeteer": "25.18.1"
+    "puppeteer": "25.19.0"
   },
   "jest": {
     "testEnvironment": "node",
