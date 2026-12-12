@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@axe-core/puppeteer": "4.14.1",
-    "axios": "1.21.1",
+    "axios": "1.22.0",
     "cspell": "10.7.0",
     "jest": "30.5.2",
     "linkinator": "8.1.0",
