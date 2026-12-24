@@ -180,3 +180,17 @@ The CI/CD workflows have been optimized to reduce costs and improve efficiency:
   privacy-enhanced modes
 - **Node dependencies**: If package.json changes, run `npm install` to update
   test dependencies
+
+## Agent queue labeling policy
+
+Use local content and build checks. A merge can publish the site through
+Netlify. Leave deployments and production settings to the operator.
+
+Only the repository owner may queue an issue with `codex-vm` or `claude-vm`.
+That selection authorises automated review and merge after all checks pass. A
+merge can trigger the normal release workflow. Never deploy directly.
+
+Search open issues by title and affected paths before filing follow-ups. Leave
+all follow-ups unlabelled for the operator. If a fix needs code in the PR under
+review, include `Blocked by #<parent PR>`. Never apply both selectors or retry
+an issue carrying `codex-vm-failed`.
