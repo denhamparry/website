@@ -28,7 +28,10 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
-          hugo-version: "latest"
+          # Pinned: 0.173.0 removed .Site.LanguageCode and
+          # .Language.LanguageDirection. Their replacements need Hugo 0.158+,
+          # but Netlify builds with 0.82.1.
+          hugo-version: "0.172.4"
           extended: true
 
       - name: Setup Node.js ${{ matrix.node-version }}
@@ -143,7 +146,7 @@ jobs:
         if: steps.content-changed.outputs.changed == 'true'
         uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
-          hugo-version: "latest"
+          hugo-version: "0.172.4"
 
       - name: Setup Node.js
         if: steps.content-changed.outputs.changed == 'true'
