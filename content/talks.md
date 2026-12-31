@@ -1,7 +1,7 @@
 ---
 title: Talks
 date: 2022-04-22T21:00:00+00:00
-reviewed: 2026-11-14
+reviewed: 2026-12-31
 tags: ["talk"]
 author: Lewis Denham-Parry
 showToc: true
@@ -287,7 +287,9 @@ time. There is nothing Nova can do to break… uh-oh. Not again!
 
 - Type: Keynote
 - Date: 23-24th February 2024
-- Event: [KCD Guadalajara](https://ccoss.org/)
+- Event:
+  [KCD Guadalajara](https://ccoss.org/sessions/2024/security-showdown-the-overconfident-operator-vs-the-nefarious-neer-do-well/)
+- Resources: [Recording](https://youtu.be/I5l87LgYz9M)
 
 ## 2023
 
@@ -346,14 +348,12 @@ and how you can apply the same tools and principles.
 - Event:
   [London, UK](https://www.meetup.com/public-cloud-kubernetes-london/events/291161443/)
 
-### Fosdem - What Does Rugby Have To Do With Sigstore?
+### FOSDEM - What Does Rugby Have To Do With Sigstore?
 
 - Type: Talk
-- Date: 04-05th February 2023
+- Date: 4th February 2023
 - Event:
   [Brussels, Belgium](https://archive.fosdem.org/2023/schedule/event/security_rugby_sigstore/)
-- Resources:
-  [Website](https://archive.fosdem.org/2023/schedule/event/security_rugby_sigstore/)
 
 Cosign, fulcio, rekor are all components in keyless signing with Sigstore.
 
@@ -378,7 +378,7 @@ this talk is for you.
 - Type: Talk
 - Date: 26-28th October 2022
 - Event:
-  [Detroit, USA](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/)
+  [Detroit, USA](https://www.cncf.io/reports/kubecon-cloudnativecon-north-america-2022-transparency-report/)
 - Resources: [Recording](https://www.youtube.com/watch?v=IZXVWyKGHi4)
 
 Threat actors have always been looking to attack clusters. Do you have the right
@@ -587,7 +587,7 @@ defend from Script Kiddies to Nation States.
 
 - Type: Talk
 - Date: 31st March 2022
-- Event: [Online](https://tanzu.vmware.com/developer/tv/dotnet-beyond/0012/)
+- Event: Online
 
 We usually trust the hand that feeds, but what happens when we can't trust the
 hand that feeds us? How do we run applications when there is little to no trust?
@@ -659,7 +659,7 @@ SANS authors:
 
 - Type: Talk
 - Date: 11th January 2022
-- Event: [Online](https://tanzu.vmware.com/developer/tv/tanzu-tuesdays/0080/)
+- Event: Online
 
 ### Podcast - The KubeCon CTF
 
@@ -695,7 +695,7 @@ this is one to listen to before we meet up for KubeCon 2022.
 
 - Type: Talk
 - Date: 30th November 2021
-- Event: [Online](https://tanzu.vmware.com/developer/tv/tanzu-tuesdays/0075/)
+- Event: Online
 
 ### BSides London November 2021 - Kubernetes CTF
 
@@ -720,7 +720,7 @@ cluster compromise!
 - Type: CTF
 - Date: 12th October 2021
 - Event:
-  [LA, USA / Online](https://events.linuxfoundation.org/cloud-native-security-conference-north-america/)
+  [LA, USA / Online](https://www.cncf.io/reports/kubecon-cloudnativecon-north-america-2021/)
 
 Review of the Capture the Flag event hosted at Cloud Native Security Conference
 NA that was part of KubeCon NA 2021.
