@@ -1,0 +1,14 @@
+name: PR opened
+run-name: Assign PR ${{ github.event.number }}
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Signal the default branch to handle assignment."

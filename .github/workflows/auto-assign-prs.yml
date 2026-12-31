@@ -1,36 +1,44 @@
 name: Auto-assign PRs
 
 on:
-  pull_request_target:
-    types: [opened]
+  workflow_run:
+    workflows: [PR opened]
+    types: [requested]
 
 permissions:
-  issues: write
   pull-requests: write
 
 jobs:
   assign:
     name: Assign PR to denhamparry
+    if:
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/pr-opened.yml'
     runs-on: ubuntu-latest
     steps:
-      - name: Add assignee
+      - name: Verify PR, assign owner and request review
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_TITLE: ${{ github.event.workflow_run.display_title }}
         run: |
-          curl --silent --show-error --fail -X POST \
-            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/assignees" \
-            -d '{"assignees":["denhamparry"]}'
-      - name: Request review
-        if: github.event.pull_request.user.login != 'denhamparry'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          curl --silent --show-error --fail -X POST \
-            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/requested_reviewers" \
-            -d '{"reviewers":["denhamparry"]}'
+          set -euo pipefail
+          # Fork runs can have an empty pull_requests array. Treat the title
+          # only as a lookup hint and never check out the triggering branch.
+          [[ "$RUN_TITLE" =~ ^Assign\ PR\ ([1-9][0-9]*)$ ]] || exit 1
+          number=${BASH_REMATCH[1]}
+          repo="repos/$GITHUB_REPOSITORY"
+          pr=$(gh api "$repo/pulls/$number")
+          jq -e --slurpfile event "$GITHUB_EVENT_PATH" '
+            $event[0].workflow_run as $run |
+            .state == "open" and
+            .head.repo.id != null and
+            .head.repo.id == $run.head_repository.id and
+            .head.ref == $run.head_branch and
+            .head.sha == $run.head_sha
+          ' <<< "$pr" >/dev/null
+
+          gh api "$repo/issues/$number/assignees" -f 'assignees[]=denhamparry' |
+            jq -e 'any(.assignees[]; .login == "denhamparry")'
+          if [[ $(jq -r '.user.login' <<< "$pr") != denhamparry ]]; then
+            gh api "$repo/pulls/$number/requested_reviewers" -f 'reviewers[]=denhamparry' --silent
+          fi
