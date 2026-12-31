@@ -1,0 +1,9 @@
+{{- /* Netlify's Hugo 0.82.1 predates the language API introduced in 0.158. */ -}}
+{{- $version := split hugo.Version "." -}}
+{{- $language := dict -}}
+{{- if or (gt (int (index $version 0)) 0) (ge (int (index $version 1)) 158) -}}
+  {{- $language = dict "locale" .Site.Language.Locale "direction" .Language.Direction -}}
+{{- else -}}
+  {{- $language = dict "locale" .Site.LanguageCode "direction" .Language.LanguageDirection -}}
+{{- end -}}
+{{- return $language -}}

@@ -59,7 +59,22 @@ const tests = [
   {
     name: "RSS Feed Generated",
     test: () => {
-      return fs.existsSync(path.join(process.cwd(), "public", "index.xml"));
+      const feed = fs.readFileSync(
+        path.join(process.cwd(), "public", "index.xml"),
+        "utf8",
+      );
+      return feed.includes("<channel>") && feed.includes("<item>");
+    },
+  },
+  {
+    name: "HTML Document Direction",
+    test: () => {
+      const html = fs.readFileSync(
+        path.join(process.cwd(), "public", "index.html"),
+        "utf8",
+      );
+      // Hugo can remove attribute quotes during minification.
+      return /<html\b[^>]*\sdir=(?:"auto"|'auto'|auto)(?=[\s>])/i.test(html);
     },
   },
   {
