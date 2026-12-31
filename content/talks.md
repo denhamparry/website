@@ -259,8 +259,7 @@ trade-offs.
 - Type: Podcast
 - Date: 26th September 2024
 - Event: The Cloud-Native Club
-- Resources:
-  [Recording](https://www.youtube.com/live/MXdmKViYV9Y?si=jhyyU4EIf4Y1wCe0)
+- Resources: [Recording](https://www.youtube.com/watch?v=MXdmKViYV9Y)
 
 ### OSS North America - The Overconfident Operator Vs the Nefarious Ne'er-Do-Well
 
