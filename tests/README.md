@@ -36,6 +36,11 @@ This directory contains comprehensive tests for the denhamparry.co.uk website.
 
 ### Prerequisites
 
+Use Node.js 22.18 or later, Hugo, the PaperMod submodule and Chrome for
+Puppeteer. Install
+[Lychee 0.25.0](https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.25.0)
+on your PATH for link checks. CI uses the same release.
+
 ```bash
 # Install dependencies
 npm install
@@ -48,12 +53,12 @@ npm install
 ./test.sh
 
 # Or run individual test suites
-npm test                    # Run all tests
+npm test                    # Hugo, functional and accessibility (server required)
 npm run test:hugo          # Hugo build tests only
 npm run test:functional    # Functional tests only
 npm run test:accessibility # Accessibility tests only
 npm run test:links        # Link validation only
-npm run test:misspell      # Spelling tests only
+npm run test:spell         # Spelling tests only
 ```
 
 ### Running Tests Individually
@@ -121,12 +126,15 @@ GitHub Actions workflow includes:
 
 ### Adding Functional Tests
 
-Create new test files in `tests/functional/` following the Jest pattern:
+Create new test files in `tests/functional/` using Node’s test runner:
 
 ```javascript
+const { describe, test } = require("node:test");
+const { expect } = require("expect");
+
 describe("Feature Name", () => {
   test("specific behavior", async () => {
-    // Test implementation
+    expect(1 + 1).toBe(2);
   });
 });
 ```
@@ -165,9 +173,11 @@ Test results in CI are available in:
 
 ### Link checker false positives
 
-- External links may fail due to rate limiting
-- Add exceptions in `linkinator` config if needed
-- Focus on internal broken links first
+Build with `npm run build` before running `npm run test:links`. Lychee checks
+generated HTML offline, resolving site URLs against `public/`. Directory links
+need an index.html. CI also checks external URLs in generated HTML as an
+advisory step. The monthly workflow checks external links in Markdown
+separately. Review the exclusions in package.json before adding exceptions.
 
 ### Spelling test issues
 

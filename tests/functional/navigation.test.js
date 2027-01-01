@@ -1,3 +1,5 @@
+const { describe, test, before, after } = require("node:test");
+const { expect } = require("expect");
 const fs = require("fs");
 const path = require("path");
 
@@ -8,7 +10,7 @@ describe("Website Navigation Tests", () => {
   let page;
   const baseUrl = "http://localhost:1313";
 
-  beforeAll(async () => {
+  before(async () => {
     puppeteer = await import("puppeteer");
     browser = await puppeteer.launch({
       headless: "new",
@@ -21,7 +23,7 @@ describe("Website Navigation Tests", () => {
     page = await browser.newPage();
   });
 
-  afterAll(async () => {
+  after(async () => {
     await browser?.close();
   });
 

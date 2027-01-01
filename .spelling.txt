@@ -33,6 +33,7 @@ lhci
 LHCI
 Lightspeed
 linkinator
+livereload
 macroservice
 meetups
 Multitenancy

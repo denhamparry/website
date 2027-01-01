@@ -12,8 +12,8 @@ repository for effective use with Claude Code.
 - **CLAUDE.md**: Comprehensive project documentation with commands,
   architecture, and workflow guidelines
 - **Docker Development Environment**: Consistent development via Makefile
-- **Testing Infrastructure**: Jest, Puppeteer, and accessibility tests
-  configured
+- **Testing Infrastructure**: Node.js test runner, Puppeteer, and accessibility
+  tests configured
 - **Quality Checks**: cspell (en-GB), conform (conventional commits),
   markdownlint
 - **CI/CD**: Netlify auto-deployment, GitHub Actions for PR validation

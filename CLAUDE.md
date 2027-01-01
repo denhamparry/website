@@ -48,7 +48,7 @@ hugo --gc --minify --buildFuture
 ```bash
 npm test                  # Run all tests (Hugo build, functional, accessibility)
 npm run test:hugo         # Test Hugo build only
-npm run test:functional   # Run Jest functional tests
+npm run test:functional   # Run Node.js functional tests
 npm run test:accessibility # Run accessibility tests with Puppeteer
 npm run test:links        # Check for broken links in public/ directory
 npm run test:spell        # Run cspell spell check
@@ -78,7 +78,7 @@ npm run test:links
 **Link validation notes:**
 
 - Monthly automated checks create GitHub issues if broken links found
-- Uses lychee link checker (faster than linkinator for CI)
+- Uses lychee link checker
 - Checks all markdown files in content/ directory
 - Retries 3 times for transient failures
 - Accepts HTTP 200-299 and 429 (rate limited)
