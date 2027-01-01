@@ -28,9 +28,19 @@ async function runAccessibilityTests() {
     console.log(styleText("bold", `\nTesting: ${pageInfo.name}`));
     console.log(styleText("gray", `URL: ${pageInfo.url}`));
 
+    let page;
     try {
-      const page = await browser.newPage();
-      await page.goto(pageInfo.url, { waitUntil: "networkidle0" });
+      page = await browser.newPage();
+      const response = await page.goto(pageInfo.url, {
+        waitUntil: "networkidle0",
+      });
+      if (!response) {
+        throw new Error("No HTTP response");
+      }
+      // Hugo serves the explicit /404.html document with HTTP 200 too.
+      if (response.status() !== 200) {
+        throw new Error(`Expected HTTP 200, got HTTP ${response.status()}`);
+      }
 
       // Run axe accessibility tests
       const results = await new AxePuppeteer(page)
@@ -109,8 +119,6 @@ async function runAccessibilityTests() {
           ),
         );
       }
-
-      await page.close();
     } catch (error) {
       console.log(
         styleText(
@@ -119,6 +127,8 @@ async function runAccessibilityTests() {
         ),
       );
       totalViolations++;
+    } finally {
+      await page?.close();
     }
   }
 
