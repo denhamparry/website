@@ -1,5 +1,4 @@
 name: PR opened
-run-name: Assign PR ${{ github.event.number }}
 
 on:
   pull_request:
