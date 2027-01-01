@@ -1,7 +1,7 @@
 ---
 status: Complete
 issue: 482
-date: 2026-12-31
+date: 2027-01-01
 ---
 
 # Restore automatic PR assignment
@@ -18,27 +18,31 @@ reports that GitHub's default public repository policy blocked
 read access by default. The policies API returned 403 and the owner is a
 personal account. No policy exception is needed.
 
-Add an unprivileged `.github/workflows/pr-opened.yml` signal for new PRs. In
-`.github/workflows/auto-assign-prs.yml`, use the
-[workflow run event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
-on the default branch so fork and Dependabot tokens need no write access. Treat
-the run title as untrusted. Verify the open PR against the source repository,
-branch and commit before assigning the owner and requesting review for other
-authors. Never load PR code or artefacts. A conflicting PR may need manual
-assignment if GitHub cannot start its opening workflow. A push before lookup
-also requires manual assignment because the commit check fails and reruns do not
-repeat the requested event. Revert both workflow changes together if necessary.
+## Remaining failure after #490
 
-Add the jq option `slurpfile` to `.spelling.txt` for the spelling hook.
+Checked again on 1 January 2027 at 11:24 UTC. The
+[diagnosis](https://github.com/denhamparry/website/issues/482#issuecomment-8267143625)
+records that #491 started successfully but the requested event contained the
+ordinary PR title. The finished run name cannot establish what the event held.
 
-## Acceptance
+Keep the unprivileged opening signal and remove its unused run name from
+`.github/workflows/pr-opened.yml`. In `.github/workflows/auto-assign-prs.yml`,
+query open PRs by source owner and branch. Two results suffice to detect
+ambiguity. Verify the sole result against the event before writing. Keep the
+requested trigger, path guard and existing permissions. Never check out PR code,
+read artefacts or rely on the run title or linked PR array.
 
-| Requirement                         | When and prerequisite                                      | Evidence and result                                                                                                                                                                                     |
-| ----------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identify cause                      | Pre-merge, run annotation                                  | Confirmed above. No other workflow uses this trigger.                                                                                                                                                   |
-| Lint and check behaviour            | Pre-merge, actionlint and mocked API                       | Both files passed actionlint. Mocked GitHub CLI calls passed for owner and fork PRs. Wrong repository, branch, commit, closed PR and invalid title caused no writes. Missing assignment failed the job. |
-| Successful run and owner assignment | After merge, repository owner opens or observes a fresh PR | Pending. Check both runs, assignee and review request for a non-owner author.                                                                                                                           |
+## Issue traceability
 
-The hosted Ubuntu runner supplies Bash, GitHub CLI and jq by convention. Confirm
-these and token permissions in the live run. The website test suite builds Hugo
-and exercises pages outside this workflow change.
+| Requirement                                                                     | Verification and owner                                                               | Result                                           |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Startup cause                                                                   | Pre-merge, author, run annotation above                                              | Confirmed in #490                                |
+| Both workflows and lookup                                                       | Pre-merge, author, actionlint and diff review                                        | Passed both files and independent review         |
+| Owner, fork and Dependabot, reject missing, ambiguous, closed or mismatched PRs | Pre-merge, author, Bash and jq with mocked GitHub CLI in scripts/test-auto-assign.sh | Original rejected owner, all nine cases now pass |
+| Assignment and review for other authors                                         | Post-merge, repository owner, inspect a fresh PR and both workflow runs on main      | Pending                                          |
+
+Hosted Ubuntu is expected to supply Bash, jq and GitHub CLI with GET query
+fields. Confirm these and token permissions in the live run. Keep #482 open. A
+changed commit or multiple targets for one branch require manual assignment.
+Revert the lookup change if necessary. Hugo page tests do not exercise these
+workflows.
