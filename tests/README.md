@@ -26,7 +26,7 @@ This directory contains comprehensive tests for the denhamparry.co.uk website.
 - Colour contrast validation
 - ARIA labels and semantic HTML
 
-### 4. Spelling Tests (`scripts/`)
+### 4. Spelling Tests (`cspell.json`)
 
 - UK English spelling validation
 - Technical term recognition
