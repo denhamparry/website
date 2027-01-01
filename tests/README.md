@@ -92,16 +92,11 @@ node tests/accessibility/test-accessibility.js
 #### Spelling Tests
 
 ```bash
-# Test spelling with custom dictionary
 npm run test:spell
-
-# Or run directly
-./scripts/test-misspell.sh
 ```
 
-**Note**: Spelling tests use UK English and include a custom dictionary
-(`.misspell-ignore`) for technical terms, proper nouns, and domain-specific
-words.
+cspell checks Markdown and text files using UK English and the custom dictionary
+in `.spelling.txt`.
 
 ## CI/CD Integration
 
@@ -181,7 +176,5 @@ separately. Review the exclusions in package.json before adding exceptions.
 
 ### Spelling test issues
 
-- Add new technical terms to `.misspell-ignore`
-- Each word should be on its own line
-- Comments start with `#`
-- Test locally with `npm run test:misspell` before committing
+Correct typos in the source file. For valid technical terms and proper nouns,
+add one word per line to `.spelling.txt`, then run `npm run test:spell` again.

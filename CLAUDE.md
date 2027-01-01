@@ -125,7 +125,7 @@ npm run test:links
   posts via --buildFuture)
 - **Build output**: Generated in /public/ directory (gitignored)
 - **GitHub Actions**: Run on PRs to validate commits (conform) and spell check
-  (misspell)
+  (cspell)
 
 ## GitHub Actions Optimizations
 
