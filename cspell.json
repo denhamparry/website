@@ -8,7 +8,6 @@
     "public/**",
     "resources/**",
     "*.log",
-    ".talks-content-only.txt",
     "static/keybase.txt"
   ],
   "words": [],
