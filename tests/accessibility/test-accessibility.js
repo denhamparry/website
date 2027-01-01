@@ -165,8 +165,14 @@ async function runAccessibilityTests() {
 const http = require("http");
 http
   .get("http://localhost:1313", (res) => {
+    res.resume();
     if (res.statusCode === 200) {
       runAccessibilityTests();
+    } else {
+      console.error(
+        styleText("red", `❌ Hugo homepage returned HTTP ${res.statusCode}`),
+      );
+      process.exitCode = 1;
     }
   })
   .on("error", () => {
