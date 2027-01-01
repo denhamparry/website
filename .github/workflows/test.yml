@@ -121,6 +121,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          submodules: true # Fetch Hugo themes
           fetch-depth: 2 # Need 2 commits for diff
 
       - name: Check for content changes
@@ -150,14 +151,36 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Pinned to 20.x: @lhci/cli@0.12.x predates Node 22 and may fail on it.
-          # Lighthouse is non-blocking (lhci autorun ... || true). Bumping LHCI
+          # Lighthouse scores remain advisory. Bumping LHCI
           # is tracked separately from the Node 22 standardisation (#287).
           node-version: "20.x"
+
+      - name: Install Lighthouse CI
+        if: steps.content-changed.outputs.changed == 'true'
+        run: npm install -g @lhci/cli@0.12.x
 
       - name: Run Lighthouse CI
         if: steps.content-changed.outputs.changed == 'true'
         run: |
-          npm install -g @lhci/cli@0.12.x
-          hugo server &
-          sleep 5
-          lhci autorun --collect.url=http://localhost:1313 --collect.url=http://localhost:1313/talks || true
+          hugo server --port 1313 &
+          hugo_pid=$!
+          trap 'kill "$hugo_pid" 2>/dev/null || true' EXIT
+
+          site=http://localhost:1313
+          for url in "$site/" "$site/talks"; do
+            for attempt in {1..30}; do
+              if ! kill -0 "$hugo_pid" 2>/dev/null; then
+                echo "::error::Hugo exited before serving $url"
+                exit 1
+              fi
+              code=$(curl -sL --max-time 2 -o /dev/null -w '%{http_code}' "$url") && [[ $code == 200 ]] && break
+              if [[ $attempt == 30 ]]; then
+                echo "::error::Expected HTTP 200 from $url, got $code"
+                exit 1
+              fi
+              sleep 1
+            done
+            echo "$url returned HTTP $code"
+          done
+
+          lhci autorun --collect.url="$site/" --collect.url="$site/talks" || echo "::warning::Lighthouse CI failed"
