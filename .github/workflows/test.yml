@@ -66,9 +66,6 @@ jobs:
       - name: Install Chromium for Puppeteer
         run: npx puppeteer browsers install chrome
 
-      - name: Run Hugo build tests
-        run: npm run test:hugo
-
       - name: Build site
         run: hugo --gc --minify
 
@@ -84,15 +81,28 @@ jobs:
           hugo server &
           sleep 5  # Wait for server to start
 
-      - name: Run functional tests
-        run: npm run test:functional
+      - name: Run Hugo, functional and accessibility tests
+        run: npm test
 
-      - name: Run accessibility tests
-        run: npm run test:accessibility
+      - name: Install Lychee
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 --output lychee.tar.gz \
+            https://github.com/lycheeverse/lychee/releases/download/lychee-v0.25.0/lychee-x86_64-unknown-linux-gnu.tar.gz
+          echo '740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f  lychee.tar.gz' | sha256sum --check
+          mkdir lychee-bin
+          tar -xzf lychee.tar.gz -C lychee-bin --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+          echo "$PWD/lychee-bin" >> "$GITHUB_PATH"
 
-      - name: Run link checker
+      - name: Check generated site links
         run: npm run test:links
-        continue-on-error: true # Don't fail on broken external links
+
+      - name: Check external links in generated HTML
+        continue-on-error: true
+        run: |
+          lychee --root-dir "$PWD/public" --scheme http --scheme https --exclude-private --max-retries 1 --timeout 10 \
+            --exclude '^https?://denhamparry[.]co[.]uk/|livereload[.]js|googletagmanager[.]com|index[.]json' \
+            'public/**/*.html'
 
       - name: Check security headers
         run: |

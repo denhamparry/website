@@ -1,3 +1,6 @@
+const { describe, test, before, after } = require("node:test");
+const { expect } = require("expect");
+
 let puppeteer;
 
 describe("Content Tests", () => {
@@ -5,7 +8,7 @@ describe("Content Tests", () => {
   let page;
   const baseUrl = "http://localhost:1313";
 
-  beforeAll(async () => {
+  before(async () => {
     puppeteer = await import("puppeteer");
     browser = await puppeteer.launch({
       headless: "new",
@@ -18,7 +21,7 @@ describe("Content Tests", () => {
     page = await browser.newPage();
   });
 
-  afterAll(async () => {
+  after(async () => {
     await browser?.close();
   });
 

@@ -8,9 +8,9 @@
   "scripts": {
     "test": "npm run test:hugo && npm run test:functional && npm run test:accessibility",
     "test:hugo": "node tests/hugo/test-hugo-build.js",
-    "test:functional": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js tests/functional",
+    "test:functional": "node --test --test-timeout=30000 tests/functional/*.test.js",
     "test:accessibility": "node tests/accessibility/test-accessibility.js",
-    "test:links": "linkinator public --recurse --skip 'livereload.js' --skip 'googletagmanager.com' --skip 'index.json'",
+    "test:links": "test -f public/index.html && lychee --offline --root-dir \"$PWD/public\" --remap \"^https://denhamparry[.]co[.]uk/ file://$PWD/public/\" --index-files index.html --exclude 'livereload[.]js|googletagmanager[.]com|index[.]json' 'public/**/*.html'",
     "test:spell": "cspell '**/*.md' '**/*.txt' --no-progress",
     "serve": "hugo server -D",
     "build": "hugo --gc --minify",
@@ -20,18 +20,7 @@
     "@axe-core/puppeteer": "4.14.1",
     "axios": "1.23.0",
     "cspell": "10.7.0",
-    "jest": "30.5.2",
-    "linkinator": "8.1.0",
+    "expect": "30.5.2",
     "puppeteer": "26.3.0"
-  },
-  "jest": {
-    "testEnvironment": "node",
-    "testMatch": [
-      "**/tests/**/*.test.js"
-    ]
-  },
-  "overrides": {
-    "minimatch": "^11.0.31",
-    "glob": "^15.0.14"
   }
 }
